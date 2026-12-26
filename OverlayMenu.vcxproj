@@ -1,0 +1,586 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{ACB09331-8F9E-4D5D-9360-FA572717B05A}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>OverlayMenu</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ClCompile Include="src\platform\application.cpp" />
+    <ClCompile Include="src\render\renderer.cpp" />
+    <ClCompile Include="src\platform\menu_toggle_input.cpp" />
+    <ClCompile Include="src\platform\menu_input_routing.cpp" />
+    <ClCompile Include="src\inventory\inventory_catalog.cpp" />
+    <ClCompile Include="src\inventory\inventory_persistence.cpp" />
+    <ClCompile Include="src\inventory\inventory_artwork.cpp" />
+    <ClCompile Include="src\inventory\inventory_model.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\inventory\inventory_apply.h" />
+    <ClInclude Include="src\inventory\inventory_autoequip.h" />
+    <ClInclude Include="src\inventory\inventory_buy_hud_schedule.h" />
+    <ClInclude Include="src\inventory\inventory_color_composite.h" />
+    <ClInclude Include="src\inventory\inventory_frost_environment.h" />
+    <ClInclude Include="src\inventory\inventory_frost_patterns.h" />
+    <ClInclude Include="src\inventory\inventory_frost_targets.h" />
+    <ClInclude Include="src\inventory\inventory_glove_bodygroup_patterns.h" />
+    <ClInclude Include="src\inventory\inventory_glove_builder_patterns.h" />
+    <ClInclude Include="src\inventory\inventory_glove_identity.h" />
+    <ClInclude Include="src\inventory\inventory_glove_identity_pin.h" />
+    <ClInclude Include="src\inventory\inventory_glove_inmatch.h" />
+    <ClInclude Include="src\inventory\inventory_glove_material_probe.h" />
+    <ClInclude Include="src\inventory\inventory_glove_plan.h" />
+    <ClInclude Include="src\inventory\inventory_knife_autoequip.h" />
+    <ClInclude Include="src\inventory\inventory_knife_experiment.h" />
+    <ClInclude Include="src\inventory\inventory_knife_plan.h" />
+    <ClInclude Include="src\inventory\inventory_knife_skin.h" />
+    <ClInclude Include="src\inventory\inventory_knife_skin_patterns.h" />
+    <ClInclude Include="src\inventory\inventory_local_agent.h" />
+    <ClInclude Include="src\inventory\inventory_local_charm_core.h" />
+    <ClInclude Include="src\inventory\inventory_local_patterns.h" />
+    <ClInclude Include="src\inventory\inventory_local_weapons_core.h" />
+    <ClInclude Include="src\inventory\inventory_weapon_hud.h" />
+    <ClInclude Include="src\inventory\inventory_weapon_inmatch.h" />
+    <ClInclude Include="src\inventory\inventory_weapon_mesh.h" />
+    <ClInclude Include="src\inventory\inventory_weapon_patterns.h" />
+    <ClInclude Include="src\inventory\players_live_patterns.h" />
+    <ClInclude Include="src\platform\inventory_apply_win32.h" />
+    <ClInclude Include="src\platform\inventory_local_charm_win32.h" />
+    <ClInclude Include="src\platform\game_context_win32.h" />
+    <ClInclude Include="src\platform\spectator_avatars_win32.h" />
+    <ClInclude Include="src\platform\world_scoreboard_win32.h" />
+    <ClInclude Include="src\ui\players_live_module_profile.h" />
+    <ClInclude Include="src\ui\world_scoreboard_engine.h" />
+    <ClInclude Include="src\ui\world_scoreboard_patterns.h" />
+    <ClInclude Include="src\platform\hitsound_event_types.h" />
+    <ClInclude Include="src\platform\hitsound_event_helpers.h" />
+    <ClInclude Include="src\platform\hitsound_event_patterns.h" />
+    <ClInclude Include="src\platform\hitsound_events_win32.h" />
+    <ClInclude Include="src\ui\hitsound_logic.h" />
+    <ClInclude Include="src\platform\world_camera_win32.h" />
+    <ClInclude Include="src\ui\entity_identity.h" />
+    <ClInclude Include="src\ui\world_camera_engine.h" />
+    <ClInclude Include="src\ui\world_camera_patterns.h" />
+    <ClInclude Include="src\ui\world_hud_overlay.h" />
+    <ClInclude Include="src\ui\world_hud_overlay_gpu.h" />
+    <ClInclude Include="src\ui\world_view_engine.h" />
+    <ClInclude Include="src\ui\world_view_patterns.h" />
+    <ClInclude Include="src\platform\ambience_host_win32.h" />
+    <ClInclude Include="src\platform\ambience_image_cache.h" />
+    <ClInclude Include="src\platform\ambience_image_readback_win32.h" />
+    <ClInclude Include="src\platform\ambience_image_source.h" />
+    <ClInclude Include="src\ui\ambience_native_patterns.h" />
+    <ClInclude Include="src\ui\ambience_sky_catalog.h" />
+    <ClInclude Include="src\ui\ambience_sky_custom.h" />
+    <ClInclude Include="src\ui\ambience_sky_shader.h" />
+    <ClInclude Include="src\ui\ambience_texture_codec.h" />
+    <ClInclude Include="src\ui\ambience_vtex_metadata.h" />
+    <ClInclude Include="src\core\color_picker_common.h" />
+    <ClInclude Include="src\core\content_transition.h" />
+    <ClInclude Include="src\ui\dt_bullet_svg.h" />
+    <ClInclude Include="src\ui\dt_demo_indicator.h" />
+    <ClInclude Include="src\ui\dt_demo_indicator_gpu.h" />
+    <ClInclude Include="src\preview\equipment_icon_catalog.h" />
+    <ClInclude Include="src\ui\extensions_api.h" />
+    <ClInclude Include="src\render\external_texture_quad.h" />
+    <ClInclude Include="src\platform\game_hud_win32.h" />
+    <ClInclude Include="src\render\gaussian_kernel.h" />
+    <ClInclude Include="src\core\group_row_geometry.h" />
+    <ClInclude Include="src\ui\hitsound_ui.h" />
+    <ClInclude Include="src\platform\host_dpi_win32.h" />
+    <ClInclude Include="src\platform\host_telemetry_win32.h" />
+    <ClInclude Include="src\platform\hitsound_audio_win32.h" />
+    <ClInclude Include="src\ui\hotkey_window.h" />
+    <ClInclude Include="src\platform\hud_color_picker.h" />
+    <ClInclude Include="src\platform\hud_palette.h" />
+    <ClInclude Include="src\inventory\inventory_art_catalog.h" />
+    <ClInclude Include="src\inventory\inventory_art_metadata.h" />
+    <ClInclude Include="src\inventory\inventory_art_prefetch.h" />
+    <ClInclude Include="src\inventory\inventory_art_script.h" />
+    <ClInclude Include="src\inventory\inventory_art_win32.h" />
+    <ClInclude Include="src\inventory\inventory_artwork.h" />
+    <ClInclude Include="src\inventory\inventory_background.h" />
+    <ClInclude Include="src\inventory\inventory_background_gpu.h" />
+    <ClInclude Include="src\inventory\inventory_catalog.h" />
+    <ClInclude Include="src\inventory\inventory_charm_attributes.h" />
+    <ClInclude Include="src\inventory\inventory_charm_input_pattern.h" />
+    <ClInclude Include="src\inventory\inventory_charm_panel_diagnostic.h" />
+    <ClInclude Include="src\inventory\inventory_charm_patterns.h" />
+    <ClInclude Include="src\inventory\inventory_charm_position_pattern.h" />
+    <ClInclude Include="src\inventory\inventory_content.h" />
+    <ClInclude Include="src\inventory\inventory_decorations.h" />
+    <ClInclude Include="src\inventory\inventory_econ_path.h" />
+    <ClInclude Include="src\inventory\inventory_kv.h" />
+    <ClInclude Include="src\inventory\inventory_live_rarity.h" />
+    <ClInclude Include="src\inventory\inventory_medal_icon.h" />
+    <ClInclude Include="src\inventory\inventory_model.h" />
+    <ClInclude Include="src\inventory\inventory_persistence.h" />
+    <ClInclude Include="src\inventory\inventory_premier_color.h" />
+    <ClInclude Include="src\inventory\inventory_premier_draw_trace_win32.h" />
+    <ClInclude Include="src\inventory\inventory_premier_panel_diagnostic.h" />
+    <ClInclude Include="src\inventory\inventory_premier_queue_diag.h" />
+    <ClInclude Include="src\inventory\inventory_premier_scene_capture.h" />
+    <ClInclude Include="src\inventory\inventory_premier_scene_diag.h" />
+    <ClInclude Include="src\inventory\inventory_premier_trace_patterns.h" />
+    <ClInclude Include="src\inventory\inventory_premier_trace_win32.h" />
+    <ClInclude Include="src\inventory\inventory_preview.h" />
+    <ClInclude Include="src\inventory\inventory_preview_win32.h" />
+    <ClInclude Include="src\inventory\inventory_schema.h" />
+    <ClInclude Include="src\inventory\inventory_sticker_native_patterns.h" />
+    <ClInclude Include="src\inventory\inventory_team_icons.h" />
+    <ClInclude Include="src\inventory\inventory_ui.h" />
+    <ClInclude Include="src\ui\keybind_model.h" />
+    <ClInclude Include="src\ui\keybind_ui.h" />
+    <ClInclude Include="src\ui\language_catalog.h" />
+    <ClInclude Include="src\ui\language_defaults.h" />
+    <ClInclude Include="src\ui\logo_pixels.h" />
+    <ClInclude Include="src\core\menu_core.h" />
+    <ClInclude Include="src\platform\menu_cursor_lease.h" />
+    <ClInclude Include="src\platform\menu_cursor_win32.h" />
+    <ClInclude Include="src\platform\menu_fade_capture_win32.h" />
+    <ClInclude Include="src\core\menu_geometry.h" />
+    <ClInclude Include="src\core\menu_gpu_draw.h" />
+    <ClInclude Include="src\platform\menu_input_routing.h" />
+    <ClInclude Include="src\core\menu_palette.h" />
+    <ClInclude Include="src\platform\menu_toggle_input.h" />
+    <ClInclude Include="src\core\movement_ui.h" />
+    <ClInclude Include="src\core\original_primitive.h" />
+    <ClInclude Include="src\ui\players_esp_layout.h" />
+    <ClInclude Include="src\ui\players_esp_layout_persistence.h" />
+    <ClInclude Include="src\ui\players_esp_model.h" />
+    <ClInclude Include="src\ui\players_esp_native_rules.h" />
+    <ClInclude Include="src\ui\players_esp_preview.h" />
+    <ClInclude Include="src\ui\players_esp_settings_model.h" />
+    <ClInclude Include="src\ui\players_esp_settings_ui.h" />
+    <ClInclude Include="src\ui\players_live_capsule_bounds.h" />
+    <ClInclude Include="src\ui\players_live_data.h" />
+    <ClInclude Include="src\ui\players_model.h" />
+    <ClInclude Include="src\ui\players_name_avatar.h" />
+    <ClInclude Include="src\preview\players_native_preview_patterns.h" />
+    <ClInclude Include="src\preview\players_native_preview_script.h" />
+    <ClInclude Include="src\preview\players_native_preview_win32.h" />
+    <ClInclude Include="src\preview\players_preview_bridge_patterns.h" />
+    <ClInclude Include="src\preview\players_preview_hover.h" />
+    <ClInclude Include="src\preview\players_preview_icon_patterns.h" />
+    <ClInclude Include="src\preview\players_preview_icons.h" />
+    <ClInclude Include="src\preview\players_preview_icons_win32.h" />
+    <ClInclude Include="src\ui\players_remaining_preview.h" />
+    <ClInclude Include="src\ui\players_ui.h" />
+    <ClInclude Include="src\ui\popup_paint_transition.h" />
+    <ClInclude Include="src\core\preset_change_tracker.h" />
+    <ClInclude Include="src\ui\presets_cache.h" />
+    <ClInclude Include="src\ui\presets_edit.h" />
+    <ClInclude Include="src\ui\presets_gpu.h" />
+    <ClInclude Include="src\ui\presets_local.h" />
+    <ClInclude Include="src\ui\presets_motion.h" />
+    <ClInclude Include="src\ui\presets_overlay_gpu.h" />
+    <ClInclude Include="src\ui\presets_storage.h" />
+    <ClInclude Include="src\ui\presets_storage_win32.h" />
+    <ClInclude Include="src\ui\presets_ui.h" />
+    <ClInclude Include="src\ui\presets_widgets.h" />
+    <ClInclude Include="src\preview\preview_charm_live_win32.h" />
+    <ClInclude Include="src\preview\preview_idle_bindings.h" />
+    <ClInclude Include="src\preview\preview_idle_lock_win32.h" />
+    <ClInclude Include="src\preview\preview_idle_owner.h" />
+    <ClInclude Include="src\preview\preview_idle_selector_bindings.h" />
+    <ClInclude Include="src\preview\preview_idle_selector_scope.h" />
+    <ClInclude Include="src\preview\preview_idle_selector_win32.h" />
+    <ClInclude Include="src\preview\preview_image_age.h" />
+    <ClInclude Include="src\preview\preview_image_cache_win32.h" />
+    <ClInclude Include="src\preview\preview_offscreen_bindings.h" />
+    <ClInclude Include="src\preview\preview_offscreen_contract.h" />
+    <ClInclude Include="src\preview\preview_offscreen_win32.h" />
+    <ClInclude Include="src\preview\preview_retired_panels.h" />
+    <ClInclude Include="src\preview\preview_root_probe.h" />
+    <ClInclude Include="src\ui\profile_gpu.h" />
+    <ClInclude Include="src\platform\profile_image_sampling.h" />
+    <ClInclude Include="src\platform\profile_image_win32.h" />
+    <ClInclude Include="src\ui\profile_labels.h" />
+    <ClInclude Include="src\ui\profile_popup.h" />
+    <ClInclude Include="src\ui\rage_aim_core.h" />
+    <ClInclude Include="src\ui\rage_esp_hitboxes.h" />
+    <ClInclude Include="src\ui\rage_model.h" />
+    <ClInclude Include="src\ui\rage_persistence.h" />
+    <ClInclude Include="src\ui\rage_ui.h" />
+    <ClInclude Include="src\ui\rage_weapon_catalog.h" />
+    <ClInclude Include="src\render\renderer_dx11.h" />
+    <ClInclude Include="src\platform\rendersystem_swapchain.h" />
+    <ClInclude Include="src\platform\rendersystem_swapchain_patterns.h" />
+    <ClInclude Include="src\platform\rendersystem_swapchain_win32.h" />
+    <ClInclude Include="src\ui\spectators_engine.h" />
+    <ClInclude Include="src\ui\spectators_window.h" />
+    <ClInclude Include="src\ui\startup_gpu.h" />
+    <ClInclude Include="src\ui\startup_ui.h" />
+    <ClInclude Include="src\ui\svg_raster.h" />
+    <ClInclude Include="src\ui\watermark_fps.h" />
+    <ClInclude Include="src\ui\watermark_gpu.h" />
+    <ClInclude Include="src\ui\watermark_hud.h" />
+    <ClInclude Include="src\ui\watermark_hud_patterns.h" />
+    <ClInclude Include="src\ui\watermark_interaction.h" />
+    <ClInclude Include="src\ui\watermark_kd.h" />
+    <ClInclude Include="src\ui\watermark_kd_schema.h" />
+    <ClInclude Include="src\ui\watermark_network.h" />
+    <ClInclude Include="src\ui\watermark_network_all.h" />
+    <ClInclude Include="src\ui\watermark_speed_delay.h" />
+    <ClInclude Include="src\ui\watermark_telemetry.h" />
+    <ClInclude Include="src\ui\watermark_ui.h" />
+    <ClInclude Include="src\core\weapon_presets_layout.h" />
+    <ClInclude Include="src\platform\win32_local_read.h" />
+    <ClInclude Include="src\ui\world_ambience_model.h" />
+    <ClInclude Include="src\ui\world_ambience_persistence.h" />
+    <ClInclude Include="src\ui\world_ambience_ui.h" />
+    <ClInclude Include="src\ui\world_esp_model.h" />
+    <ClInclude Include="src\ui\world_esp_persistence.h" />
+    <ClInclude Include="src\ui\world_esp_ui.h" />
+    <ClInclude Include="src\ui\world_hud_model.h" />
+    <ClInclude Include="src\ui\world_hud_ui.h" />
+    <ClInclude Include="src\ui\world_misc_model.h" />
+    <ClInclude Include="src\ui\world_misc_presentation.h" />
+    <ClInclude Include="src\ui\world_misc_ui.h" />
+    <ClInclude Include="src\ui\world_tooltip.h" />
+    <ClInclude Include="src\ui\world_view_model.h" />
+    <ClInclude Include="src\ui\world_view_ui.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)build\intermediate\$(Configuration)\</IntDir>
+    <TargetName>OverlayMenu</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalOptions>/utf-8 /bigobj %(AdditionalOptions)</AdditionalOptions>
+      <Optimization Condition="'$(Configuration)'=='Debug'">Disabled</Optimization>
+      <Optimization Condition="'$(Configuration)'=='Release'">MaxSpeed</Optimization>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebugDLL</RuntimeLibrary>
+      <RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreadedDLL</RuntimeLibrary>
+      <PreprocessorDefinitions>NOMINMAX;WIN32_LEAN_AND_MEAN;UNICODE;_UNICODE;_WIN32_WINNT=0x0A00;WINVER=0x0A00;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(ProjectDir)src\platform;$(ProjectDir)src\render;$(ProjectDir)src\inventory;$(ProjectDir)src\preview;$(ProjectDir)src\ui;$(ProjectDir)src\core;$(ProjectDir)third_party\minhook\include;$(ProjectDir)third_party\freetype\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>pdh.lib;powrprof.lib;shell32.lib;windowscodecs.lib;ole32.lib;d3d11.lib;dxgi.lib;d3dcompiler.lib;user32.lib;gdi32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>if not exist "$(OutDir)assets" mkdir "$(OutDir)assets"
+xcopy /Y /I /E "$(ProjectDir)assets\*" "$(OutDir)assets\"
+if errorlevel 1 exit /b 1
+if not exist "$(OutDir)shaders" mkdir "$(OutDir)shaders"
+xcopy /Y /I /E "$(ProjectDir)shaders\*" "$(OutDir)shaders\"
+if errorlevel 1 exit /b 1
+if not exist "$(OutDir)OverlayMenu.ini" copy /Y "$(ProjectDir)OverlayMenu.ini" "$(OutDir)OverlayMenu.ini"
+if errorlevel 1 exit /b 1</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="OverlayMenu.ini" />
+    <None Include="shaders\menu_material.hlsl" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="third_party\freetype\src\autofit\autofit.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_autofit.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftbase.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftbase.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftbbox.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftbbox.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftbdf.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftbdf.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftbitmap.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftbitmap.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftcid.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftcid.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftfstype.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftfstype.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftgasp.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftgasp.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftglyph.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftglyph.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftgxval.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftgxval.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftinit.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftinit.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftmm.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftmm.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftotval.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftotval.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftpatent.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftpatent.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftpfr.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftpfr.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftstroke.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftstroke.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftsynth.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftsynth.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\fttype1.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_fttype1.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftwinfnt.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftwinfnt.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\bdf\bdf.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_bdf.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\bzip2\ftbzip2.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftbzip2.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\cache\ftcache.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftcache.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\cff\cff.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_cff.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\cid\type1cid.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_type1cid.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\gzip\ftgzip.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftgzip.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\lzw\ftlzw.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftlzw.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\pcf\pcf.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_pcf.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\pfr\pfr.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_pfr.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\psaux\psaux.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_psaux.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\pshinter\pshinter.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_pshinter.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\psnames\psnames.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_psnames.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\raster\raster.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_raster.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\sdf\sdf.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_sdf.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\sfnt\sfnt.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_sfnt.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\smooth\smooth.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_smooth.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\svg\svg.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_svg.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\truetype\truetype.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_truetype.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\type1\type1.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_type1.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\type42\type42.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_type42.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\winfonts\winfnt.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_winfnt.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftsystem.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftsystem.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\freetype\src\base\ftdebug.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <PreprocessorDefinitions>FT2_BUILD_LIBRARY;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)ft_ftdebug.obj</ObjectFileName>
+      <WarningLevel>Level1</WarningLevel>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="third_party\minhook\src\buffer.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)mh_buffer.obj</ObjectFileName>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\minhook\src\hook.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)mh_hook.obj</ObjectFileName>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\minhook\src\trampoline.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)mh_trampoline.obj</ObjectFileName>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+    <ClCompile Include="third_party\minhook\src\hde\hde64.c">
+      <CompileAs>CompileAsC</CompileAs>
+      <ObjectFileName>$(IntDir)mh_hde64.obj</ObjectFileName>
+      <WarningLevel>Level3</WarningLevel>
+    </ClCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>
